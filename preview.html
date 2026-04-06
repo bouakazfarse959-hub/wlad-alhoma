@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ولاد الحومة</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+        max-width: 1000px;
+        margin: 0 auto 20px auto;
+    }
+    .gallery img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        cursor: pointer;
+    }
+    .gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 25px;
+        border: none;
+        background-color: #FF8C42;
+        color: white;
+        cursor: pointer;
+        margin-bottom: 20px;
+    }
+    button:hover {
+        background-color: #FF3C00;
+    }
+</style>
+</head>
+<body>
+
+<h1>ولاد الحومة</h1>
+<input type="file" id="fileInput" multiple accept="image/*">
+<button onclick="addImages()">أضف الصور</button>
+
+<div class="gallery" id="gallery">
+    <!-- الصور ستظهر هنا -->
+</div>
+
+<script>
+const gallery = document.getElementById('gallery');
+const fileInput = document.getElementById('fileInput');
+let imageCount = 0;
+const maxImages = 100;
+
+// دالة لإضافة الصور
+function addImages() {
+    const files = fileInput.files;
+    if (!files.length) return;
+
+    for (let i = 0; i < files.length; i++) {
+        if (imageCount >= maxImages) {
+            alert("وصلت الحد الأقصى للصور (100)!");
+            break;
+        }
+        const file = files[i];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            gallery.appendChild(img);
+            imageCount++;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    fileInput.value = ""; // إعادة ضبط الاختيار
+}
+</script>
+
+</body>
+</html>
